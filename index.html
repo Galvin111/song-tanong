@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<title>Song Tanong</title>
+<meta name="description" content="Pinoy party quiz para sa dalawa hanggang apat na team. Pumili ng regalo, sagutin ang tanong, at pakinggan ang kanta para malaman kung tama.">
+<meta property="og:title" content="Song Tanong">
+<meta property="og:description" content="Pinoy party quiz para sa dalawa hanggang apat na team. Pumili ng regalo, sagutin ang tanong, at pakinggan ang kanta para malaman kung tama.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='10' width='26' height='19' rx='2' fill='%23c81d3a'/%3E%3Cpath d='M13 10h6v19h-6z' fill='%23ffc93c'/%3E%3Cpath d='M16 10C10 9 6 6 9 3s6 2 7 7c1-5 4-10 7-7s-1 6-7 7z' fill='%23ffc93c'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Titan+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--green:#0b5a43;--dark:#063528;--gold:#ffc93c;--cream:#fff4d9;--red:#c81d3a;--blue:#1b6fb3;--ink:#1f2a1c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color:var(--ink);font:700 17px/1.4 Nunito,system-ui,sans-serif;background:var(--green);overflow:hidden}
+h1,h2,.big{font-family:"Titan One",Nunito,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 18px;background:var(--cream);color:var(--ink);box-shadow:0 4px 0 #0004}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #0004}
+:focus-visible{outline:4px solid #fff;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{border:2px solid #d9c08a;border-radius:10px;background:#fff;padding:8px 10px;min-height:44px;font-size:16px;width:100%}
+[hidden]{display:none!important}
+.go{background:var(--red);color:#fff;font:400 clamp(20px,2.4vw,32px)/1.1 "Titan One",Nunito,sans-serif;padding:16px 38px;border-radius:99px;box-shadow:0 7px 0 #7d0f24}
+.yes{background:var(--gold);box-shadow:0 7px 0 #b97a00;color:var(--ink)}
+.no{background:#f0c4cb;box-shadow:0 7px 0 #b98790;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.5;animation:snow linear infinite}
+@keyframes snow{to{transform:translate(40px,105vh)}}
+#floor{position:fixed;inset:auto -10% -22vh;height:42vh;border-radius:50% 50% 0 0;background:#e9f4ee;pointer-events:none}
+#app{position:relative;height:100dvh;max-width:1500px;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:14px 18px}
+#top{display:flex;align-items:center;gap:10px;color:#fff}
+#top h1{font-size:clamp(22px,2.8vw,36px);flex:1;text-shadow:0 3px 0 var(--dark)}
+#count{background:var(--dark);border-radius:99px;padding:6px 16px}
+#main{display:grid;min-height:0}#main>section{grid-area:1/1;min-height:0}
+.off{visibility:hidden;pointer-events:none}
+#teams{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.team{flex:1 1 220px;max-width:400px;display:flex;align-items:center;gap:8px;background:var(--cream);border-radius:16px;padding:8px 10px 8px 18px;box-shadow:0 5px 0 #0003}
+.team.now{background:var(--gold);outline:4px solid var(--red)}
+.team div{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(17px,1.6vw,22px)}
+.team small{display:block;font-size:14px;font-weight:600}
+.team b{font:400 38px/1 "Titan One",sans-serif;color:var(--red);min-width:28px;text-align:center}
+.team button{width:44px;padding:0;box-shadow:none;background:#0001;font-size:22px}
+
+#board{display:grid;grid-template-rows:auto minmax(0,1fr);gap:6px;text-align:center}
+#board .big{color:#fff;font-size:clamp(24px,3.6vw,54px);text-shadow:0 4px 0 var(--dark)}
+#gifts{display:flex;justify-content:center;align-items:flex-end;gap:clamp(12px,3vw,48px);min-height:0;padding-bottom:1vh}
+.gift{background:none;box-shadow:none;padding:0;height:100%;max-height:min(58vh,520px);aspect-ratio:300/340;flex:0 1 auto;transition:transform .2s;border-radius:20px}
+.gift:not(:disabled):hover{transform:translateY(-10px) rotate(-1deg)}
+.gift svg{width:100%;height:100%;display:block}
+.gift:disabled{opacity:.35}
+</style>
+<div id="snow" aria-hidden="true"></div><div id="floor" aria-hidden="true"></div>
+<div id="app">
+ <header id="top"><h1>Song Tanong</h1><span id="count"></span><button id="full">Full screen</button><button id="menu">Setup</button></header>
+ <main id="main">
+  <section id="board"><div class="big" id="turn"></div><div id="gifts"></div></section>
+
+<style>
+#play{display:grid;place-items:center}
+#card{position:relative;width:min(1080px,100%);max-height:100%;height:min(600px,100%);background:var(--cream);border-radius:28px;box-shadow:0 14px 0 #0003;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+#tag{display:flex;justify-content:space-between;gap:12px;padding:12px 24px;color:#fff;font-size:clamp(16px,1.7vw,22px)}
+#body{display:grid;place-content:center;justify-items:center;text-align:center;gap:min(2.5vh,20px);padding:12px 5%;overflow:auto}
+#body p{margin:0;font-size:clamp(17px,2vw,27px)}
+#body .q{font-size:clamp(28px,4.8vw,66px)}
+#body .a{font-size:clamp(34px,6.4vw,92px);color:var(--red);overflow-wrap:anywhere}
+#clock{font:400 clamp(34px,5vw,68px)/1 "Titan One",sans-serif;color:var(--red)}
+#acts{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center;padding:8px 20px 24px}
+#tv{position:absolute;inset:0;background:#000;display:grid;grid-template-rows:auto minmax(0,1fr) auto;z-index:2}
+#tv .big{color:var(--gold);text-align:center;font-size:clamp(20px,2.6vw,36px);padding:12px}
+#tv #hold{position:relative}#tv iframe,#tv #yt{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+#tv>div:last-child{text-align:center;padding:10px}
+.bit{position:fixed;top:-20px;width:12px;height:18px;z-index:9;pointer-events:none;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:700px){#floor{display:none}#gifts{flex-direction:column;align-items:center;gap:6px}.gift{height:auto;flex:1 1 0;aspect-ratio:auto;width:100%}.gift svg{height:100%}#full{display:none}
+ #card{height:100%}.team{padding:6px 10px;flex:1 1 45%;flex-wrap:wrap;gap:4px}.team div{flex:1 0 100%}.team b{flex:1}.team button{width:32px}.team b{font-size:28px}}
+</style>
+  <section id="play" class="off"><div id="card">
+   <div id="tag"><span id="cat"></span><span id="who"></span></div>
+   <div id="body" aria-live="polite"></div><div id="acts"></div>
+   <div id="tv" class="off"><div class="big">Tama ba? Pakinggan natin!</div><div id="hold"><div id="yt"></div></div><div><button id="cut">Diretso sa sagot</button></div></div>
+  </div></section>
+ </main>
+ <footer id="teams"></footer>
+</div>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:5;background:#04251cdd;display:grid;place-items:center;padding:16px;overflow:auto}
+.box{background:var(--cream);border-radius:24px;padding:26px;width:min(900px,100%);box-shadow:0 12px 0 #0004}
+.box h2{font-size:clamp(28px,4vw,44px);color:var(--red)}
+.box h3{margin:0 0 8px;font-size:19px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:18px}
+#names{display:grid;gap:8px;margin-bottom:10px}#names div{display:flex;gap:8px}
+.lite{box-shadow:none;background:#f3ddb0}
+.two label{display:block;margin-bottom:12px}
+.end{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:20px}
+#warn{background:#ffe08a;border-radius:12px;padding:10px 14px;margin:16px 0 0}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#tabs button.sel{background:var(--red);color:#fff}
+#qs{max-height:56vh;overflow:auto;display:grid;gap:10px;padding:4px}
+.qrow{display:grid;grid-template-columns:28px minmax(0,1.5fr) minmax(0,1fr) 44px;gap:10px;align-items:start;background:#fff;border-radius:14px;padding:10px}
+.qrow input[type=checkbox]{width:24px;min-height:0;height:24px;margin:10px 0 0}
+.qrow textarea{resize:vertical;min-height:64px}.qrow button{padding:0}
+.qrow.blank .ans{border-color:var(--red);background:#fff0f2}
+code{background:#fff;padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr);gap:14px}.sheet{place-items:start center}.qrow{grid-template-columns:28px minmax(0,1fr) 44px}.qrow .ans{grid-column:2}}
+</style>
+<div class="sheet" id="setup"><div class="box">
+ <h2>Song Tanong</h2>
+ <div>Pipili ang team ng regalo. Bawat regalo ay isang kategorya ng tanong. Tama ang sagot, may point!</div>
+ <div class="two">
+  <section><h3>Mga team</h3><div id="names"></div><button class="lite" id="addteam">Magdagdag ng team</button></section>
+  <section>
+   <label>Ilang tanong bawat team<select id="per"><option>3</option><option>5</option><option>7</option><option>10</option></select></label>
+   <label>Oras para sumagot<select id="secs"><option value="10">10 segundo</option><option value="15">15 segundo</option><option value="20">20 segundo</option><option value="30">30 segundo</option><option value="0">Walang timer</option></select></label>
+   <label>Taya: ano ang gagawin ng matatalo?<input id="bet" maxlength="80" placeholder="Hal. Maghuhugas ng plato"></label>
+  </section>
+ </div>
+ <p id="warn"></p>
+ <div class="end"><button class="lite" id="edit">Ayusin ang mga tanong at sagot</button><span style="display:flex;gap:12px;flex-wrap:wrap"><button class="lite" id="resume" hidden>Ituloy ang huling laro</button><button class="go" id="start">Simulan</button></span></div>
+</div></div>
+<div class="sheet" id="editor" hidden><div class="box" style="width:min(1050px,100%)">
+ <h2>Mga tanong at sagot</h2>
+ <div>Host lang ang dapat makakita nito. Sa browser mo lang nase-save ang binabago mo; hindi ito makikita ng iba. I-check ang mga tanong na kasama sa laro.</div>
+ <div id="tabs"></div><div id="qs"></div>
+ <div class="end"><button class="lite" id="addq">Magdagdag ng tanong</button><button class="go" id="done">Tapos na</button></div>
+</div></div>
+<div class="sheet" id="local" hidden><div class="box">
+ <h2>Isang hakbang pa</h2>
+ <p>Hindi tutugtog ang mga kanta sa YouTube kapag binuksan ang file nang direkta. Buksan ang laro sa website nito para gumana ang mga kanta.</p>
+</div></div>
+
+<script>
+{
+/* Questions. q = question, a = answer, on:false = not in the game yet.
+   Songs also have a YouTube video (id) and the clip to play as proof (s = start, e = end, in seconds). */
+const CATS={
+ song:{n:'Song Tanong',c:'#c81d3a',r:'#ffc93c',qs:[
+  {q:'Ano ang panlimang gulay sa kantang Bahay Kubo?',a:'Sitaw',id:'er3EID03smc',s:37,e:46},
+  {q:'Sa kantang Lupang Hinirang, nasaan ang perlas?',a:'Sa Silanganan',id:'TmedZ8VO9Bw',s:4,e:10},
+  {q:'Sa kanta ni Vhong Navarro, kung ang Pamela One ay igalaw ang katawan, ano naman ang gagawin ng Pamela Four?',a:'Gagayahin ang F4',id:'2fbhbzePBwY',s:21,e:36},
+  {q:'Sa kanta ni Andrew E. na Banyo Queen, nasaan siya alas-siyete ng gabi?',a:'Sa Malate',id:'W1blfIwlhx8',s:35,e:41},
+  {q:'Sa kanta ng SexBomb na Spaghetti, ano ang unang parte ng katawan na sumakit?',a:'Ulo',id:'VMorcGY_0Ws',s:19,e:25},
+  {q:'Sa kanta ng BINI, magkano lang daw ang Pantropiko?',a:'Sais lang! (₱6)',id:'uIt9-k3Fc5M',s:68,e:78}]},
+ gen:{n:'General Knowledge',c:'#1b6fb3',r:'#fff4d9',qs:[
+  {q:'Ilan ang kulay ng rainbow?',a:'7'},
+  {q:'Kung ang soap ay sabon, ano naman ang Joy?',a:'Ligaya o tuwa (hindi dishwashing!)'},
+  {q:'Kung ang English ng anak na lalaki ay son, ano naman ang spelling ng araw?',a:'A-R-A-W'},
+  {q:'Anong puno ang hindi pwedeng akyatin?',a:'Punong nakatumba'},
+  {q:'Kung ang English ng balahibo ay feather, ano naman ang English ng pari?',a:'Priest'},
+  {q:'Ano ang pambansang hayop ng Pilipinas?',a:'Kalabaw'},
+  {q:'Sa fairytale, ilang elves ang kasama ni Snow White?',a:'Wala! 7 dwarfs sila, hindi elves'},
+  {q:'Kung ang bato ay stone, at ang buto ay bone, ano naman ang batok?',a:'Nape'},
+  {q:'Kung sa bisperas ng Pasko ay Noche Buena, ano naman sa bisperas ng Bagong Taon?',a:'Media Noche'}]}};
+/* Kidlat (lightning) round: quick questions, split between the teams */
+const FAST=[['Ilang araw ang Simbang Gabi?','9'],['Ano ang kabisera ng Pilipinas?','Maynila'],['Ilang letra ang English alphabet?','26'],['Sinong reindeer ang pula ang ilong?','Rudolph'],['Ilang paa ang gagamba?','8'],['Ano ang unang buwan ng taon?','Enero'],['Ilang itlog ang isang dosena?','12'],['Anong hayop ang tumitilaok?','Tandang'],['Ilang bituin ang nasa bandila ng Pilipinas?','3'],['Nasaang probinsya ang Chocolate Hills?','Bohol'],['Ilang minuto ang isang oras?','60'],['Ano ang pambansang bulaklak?','Sampaguita'],['Anong araw ang kasunod ng Miyerkules?','Huwebes'],['Ilang gulong ang tricycle?','3'],['Ano ang English ng kuting?','Kitten'],['Nasaang probinsya ang Bulkang Mayon?','Albay'],['Ilan ang gilid ng tatsulok?','3'],['Ano ang pinakamalaking hayop sa mundo?','Blue whale'],['Anong petsa ang Araw ng mga Puso?','Pebrero 14'],['Ano ang baligtad ng init?','Lamig'],['Ilang sinag ang araw sa bandila ng Pilipinas?','8'],['Ano ang tawag sa bahay ng bubuyog?','Bahay-pukyutan o beehive'],['Ilang araw ang isang linggo?','7'],['Anong kulay ang lalabas kapag hinalo ang asul at dilaw?','Berde'],['Ano ang English ng palaka?','Frog'],['Ilang buwan ang isang taon?','12'],['Sinong bayani ang nasa pisong barya?','Jose Rizal'],['Ano ang tawag sa anak ng aso?','Tuta']];
+
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const mix=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
+let cfg=load('songtanong.public.v1')||{teams:['Team Boys','Team Girls'],per:5,secs:20,bet:'',qs:Object.fromEntries(Object.entries(CATS).map(([k,c])=>[k,c.qs.map(q=>({on:true,...q}))]))};
+let G=null,mode='idle',cur=null,clock=0,wait=0,raf=0,tab='gen',player=null,ready=false;
+const persist=()=>save('songtanong.public.v1',cfg),keep=()=>save('songtanong.public.game',G);
+const usable=q=>q.on&&q.q.trim().length>9;
+$('snow').innerHTML=Array.from({length:26},()=>{const z=4+Math.random()*7;return `<i style="left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${9+Math.random()*12}s;animation-delay:-${Math.random()*20}s"></i>`}).join('');
+
+/* sounds */
+let ac;const beep=(f,d=.12,type='square',v=.08,w=0)=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}};
+const win=()=>[523,659,784,1047].forEach((f,i)=>beep(f,.25,'triangle',.18,i*.09)),lose=()=>{beep(200,.3,'sawtooth',.14);beep(140,.6,'sawtooth',.14,.28)};
+function party(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<50;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${Math.random()*100}vw;background:${['#ffc93c','#fff','#c81d3a','#1b6fb3'][i%4]};animation-delay:${Math.random()*.6}s`;b.onanimationend=()=>b.remove();document.body.append(b)}}
+
+/* setup */
+function drawSetup(){
+ $('names').innerHTML=cfg.teams.map((n,i)=>`<div><input id="team${i}" value="${esc(n)}" maxlength="24" aria-label="Pangalan ng team ${i+1}">${cfg.teams.length>2?`<button class="lite" data-del="${i}" aria-label="Tanggalin ang ${esc(n)}">×</button>`:''}</div>`).join('');
+ $('addteam').hidden=cfg.teams.length>=4;$('per').value=cfg.per;$('secs').value=cfg.secs;$('bet').value=cfg.bet;
+ const all=Object.values(cfg.qs).flat().filter(usable),no=all.filter(q=>!q.a.trim()).length,need=cfg.per*cfg.teams.length;
+ $('warn').innerHTML=[no?`<b>${no} tanong ang wala pang sagot.</b> Ilagay muna sa "Ayusin ang mga tanong at sagot".`:'',need>all.length?`May ${all.length} tanong lang, kaya hanggang ${Math.floor(all.length/cfg.teams.length)} bawat team.`:''].filter(Boolean).join('<br>');
+ $('warn').hidden=!$('warn').innerHTML;$('resume').hidden=!load('songtanong.public.game')}
+$('names').oninput=e=>{cfg.teams[+e.target.id.slice(4)]=e.target.value;persist()};
+$('names').onclick=e=>{const d=e.target.dataset.del;if(d!=null){cfg.teams.splice(+d,1);persist();drawSetup()}};
+$('addteam').onclick=()=>{cfg.teams.push('Team '+(cfg.teams.length+1));persist();drawSetup()};
+$('per').onchange=e=>{cfg.per=+e.target.value;persist();drawSetup()};$('secs').onchange=e=>{cfg.secs=+e.target.value;persist()};$('bet').oninput=e=>{cfg.bet=e.target.value;persist()};
+$('edit').onclick=()=>{$('setup').hidden=true;$('editor').hidden=false;drawEditor()};
+$('done').onclick=()=>{$('editor').hidden=true;$('setup').hidden=false;drawSetup()};
+function drawEditor(){
+ $('tabs').innerHTML=Object.entries(CATS).map(([k,c])=>`<button data-tab="${k}" class="${k==tab?'sel':'lite'}">${c.n} (${cfg.qs[k].filter(usable).length})</button>`).join('');
+ $('qs').innerHTML=cfg.qs[tab].map((q,i)=>`<div class="qrow ${q.on&&!q.a.trim()?'blank':''}"><input type="checkbox" id="on${i}" data-i="${i}" data-k="on" ${q.on?'checked':''} aria-label="Kasama sa laro"><textarea id="q${i}" data-i="${i}" data-k="q" aria-label="Tanong ${i+1}" placeholder="Tanong">${esc(q.q)}</textarea><textarea id="a${i}" class="ans" data-i="${i}" data-k="a" aria-label="Sagot ${i+1}" placeholder="Ilagay ang sagot">${esc(q.a)}</textarea><button class="lite" data-rm="${i}" aria-label="Tanggalin ang tanong ${i+1}">×</button></div>`).join('')}
+$('tabs').onclick=e=>{const t=e.target.dataset.tab;if(t){tab=t;drawEditor()}};
+$('qs').oninput=e=>{const d=e.target.dataset,q=cfg.qs[tab][d.i];if(!d.k)return;q[d.k]=d.k=='on'?e.target.checked:e.target.value;
+ if(d.k=='q'&&!q.on&&/\?\s*$/.test(q.q)){q.on=true;$('on'+d.i).checked=true}
+ e.target.closest('.qrow').classList.toggle('blank',q.on&&!q.a.trim());persist()};
+$('qs').onclick=e=>{const r=e.target.dataset.rm;if(r!=null){cfg.qs[tab].splice(+r,1);persist();drawEditor()}};
+$('addq').onclick=()=>{cfg.qs[tab].push({q:'',a:'',on:true});persist();drawEditor();$('q'+(cfg.qs[tab].length-1)).focus()};
+
+/* game */
+const show=v=>{$('board').classList.toggle('off',v!='board');$('play').classList.toggle('off',v!='play')};
+const team=()=>cfg.teams[G.turn];
+function halt(){clearInterval(clock);clearTimeout(wait);cancelAnimationFrame(raf);$('tv').classList.add('off');try{player&&player.pauseVideo()}catch{}}
+function drawTeams(){$('teams').innerHTML=G.score.map((n,i)=>`<div class="team ${i==G.turn&&!/end|half/.test(mode)?'now':''}"><div>${esc(cfg.teams[i])}<small>${G.done[i]} sa ${G.per} tanong</small></div><button data-m="${i}" aria-label="Bawasan ang ${esc(cfg.teams[i])}">−</button><b>${n}</b><button data-p="${i}" aria-label="Dagdagan ang ${esc(cfg.teams[i])}">+</button></div>`).join('')}
+$('teams').onclick=e=>{const d=e.target.dataset;if(d.p!=null)G.score[d.p]++;else if(d.m!=null)G.score[d.m]--;else return;keep();drawTeams();if(mode=='half')half()};
+$('start').onclick=()=>{const left={};let n=0;for(const k in CATS){left[k]=mix(cfg.qs[k].filter(usable));n+=left[k].length}
+ if(n<cfg.teams.length)return;cfg.teams=cfg.teams.map((t,i)=>t.trim()||'Team '+(i+1));persist();
+ G={left,score:cfg.teams.map(()=>0),done:cfg.teams.map(()=>0),turn:0,per:Math.min(cfg.per,Math.floor(n/cfg.teams.length)),fast:mix(FAST)};$('setup').hidden=true;beep(1,.01);board()};
+$('resume').onclick=()=>{const g=load('songtanong.public.game');if(!g)return;G=g;while(cfg.teams.length<G.score.length)cfg.teams.push('Team '+(cfg.teams.length+1));cfg.teams.length=G.score.length;$('setup').hidden=true;board()};
+$('menu').onclick=()=>{halt();drawSetup();$('setup').hidden=false};
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
+const gift=(c,n)=>{const w=c.n.split(' ');return `<svg viewBox="0 0 300 340" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="150" cy="326" rx="140" ry="13" fill="#0003"/><rect x="20" y="118" width="260" height="206" rx="10" fill="${c.c}"/><path d="M20 118h260v22H20z" fill="#0002"/><path d="M128 118h44v206h-44z" fill="${c.r}"/><rect x="6" y="80" width="288" height="48" rx="10" fill="${c.c}"/><path d="M128 80h44v48h-44z" fill="${c.r}"/><path d="M150 82C110 82 62 66 74 34 86 6 138 30 150 82zM150 82c40 0 88-16 76-48-12-28-64-4-76 48z" fill="${c.r}"/><path d="M150 82c-22-4-48-14-52-30-3-13 34-6 52 30zM150 82c22-4 48-14 52-30 3-13-34-6-52 30z" fill="#0002"/><rect x="38" y="168" width="224" height="112" rx="14" fill="#fff"/><g text-anchor="middle" font-family="Titan One,Nunito,sans-serif" fill="#1f2a1c"><text x="150" y="207" font-size="34">${w[0]}</text><text x="150" y="243" font-size="${w[1].length>8?31:34}">${w[1]}</text><text x="150" y="269" font-size="17" font-family="Nunito,sans-serif" font-weight="800">${n?n+' tanong pa':'Ubos na'}</text></g></svg>`};
+function board(){halt();cur=null;if(G.done.every(d=>d>=G.per)||!Object.values(G.left).some(l=>l.length))return half();
+ if(G.done[G.turn]>=G.per)G.turn=G.done.findIndex(d=>d<G.per);
+ mode='board';show('board');keep();drawTeams();$('count').textContent=`Tanong ${G.done.reduce((a,b)=>a+b)+1} sa ${G.per*G.score.length}`;
+ $('turn').textContent=team()+', pumili ng regalo!';
+ $('gifts').innerHTML=Object.entries(CATS).map(([k,c])=>`<button class="gift" data-c="${k}" aria-label="${c.n}, ${G.left[k].length} tanong pa" ${G.left[k].length?'':'disabled'}>${gift(c,G.left[k].length)}</button>`).join('')}
+$('gifts').onclick=e=>{const b=e.target.closest('[data-c]');if(b&&mode=='board')ask(b.dataset.c)};
+const head=(k,w)=>{const c=CATS[k];$('tag').style.background=c?c.c:'#063528';$('tag').style.color=c?.dark?'#1f2a1c':'#fff';$('cat').textContent=c?c.n:k;$('who').textContent=w};
+const acts=l=>{$('acts').innerHTML=l.map(([t,,c])=>`<button class="go ${c||''}">${esc(t)}</button>`).join('');[...$('acts').children].forEach((b,i)=>b.onclick=l[i][1])};
+function tick(n,end){clearInterval(clock);if(!n)return;let left=n;$('clock').textContent=left;clock=setInterval(()=>{left--;const c=$('clock');if(!c)return clearInterval(clock);if(left>0){c.textContent=left;if(left<6)beep(left<4?900:600,.08)}else{clearInterval(clock);beep(140,.6,'sawtooth',.16);c.textContent='Oras na!';end?.()}},1000)}
+function ask(k){mode='ask';const q=G.left[k][0];cur={k,q};head(k,'Para sa '+team());show('play');beep(700,.1,'triangle',.15);beep(950,.18,'triangle',.15,.1);
+ $('body').innerHTML=`<div class="big q" ${q.q.length>75?'style="font-size:clamp(24px,3.7vw,50px)"':''}>${esc(q.q)}</div><div id="clock"></div>`;
+ acts([['Ipakita ang sagot',answer]]);tick(cfg.secs);
+ if(q.id&&ready)player.cueVideoById({videoId:q.id,startSeconds:q.s})}
+function answer(){clearInterval(clock);const q=cur.q;if(q.id&&ready)return clip(q);reveal()}
+function clip(q){mode='clip';$('tv').classList.remove('off');player.unMute();player.setVolume(100);player.seekTo(q.s,true);player.playVideo();const t0=performance.now();let ok=false;
+ const step=()=>{const t=player.getCurrentTime(),p=player.getPlayerState()==1;if(p&&t>=q.s-.5&&t<q.e)ok=true;if((ok&&t>=q.e)||(!ok&&performance.now()-t0>45000))return reveal();raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+$('cut').onclick=()=>{if(mode=='clip')reveal()};
+function reveal(){halt();mode='judge';const q=cur.q,a=q.a.trim();beep(520,.2,'triangle',.16);
+ $('body').innerHTML=`<p>${esc(q.q)}</p><div class="big a" ${a.length>26?'style="font-size:clamp(26px,4.4vw,62px)"':''}>${a?esc(a):'Host, ano ang tamang sagot?'}</div>`;
+ acts([['Tama!',()=>judge(1),'yes'],['Mali',()=>judge(0),'no'],...(q.id&&ready?[['Ulitin ang kanta',()=>clip(q)]]:[])])}
+function judge(ok){if(mode!='judge')return;mode='judged';const k=cur.k;G.left[k].splice(G.left[k].indexOf(cur.q),1);G.done[G.turn]++;
+ if(ok){G.score[G.turn]++;win();party()}else lose();
+ $('body').innerHTML=`<div class="big a">${ok?'Tama!':'Sayang!'}</div><p>${ok?'+1 point para sa '+esc(team()):'Walang point ang '+esc(team())}</p>`;acts([]);drawTeams();
+ const n=G.score.length;for(let i=1;i<=n;i++){const t=(G.turn+i)%n;if(G.done[t]<G.per){G.turn=t;break}}keep();wait=setTimeout(board,1900)}
+
+/* after the main questions: lightning round or straight to the winner */
+const tops=()=>{const m=Math.max(...G.score);return G.score.map((s,i)=>s==m?i:-1).filter(i=>i>=0)};
+function half(){halt();mode='half';show('play');drawTeams();$('count').textContent='Kidlat Round';const t=tops();head('Tapos na ang mga regalo','');
+ $('body').innerHTML=`<div class="big q">${t.length>1?'Tabla ang laban!':'Lamang ang '+esc(cfg.teams[t[0]])+'!'}</div><p>Kidlat Round: 30 segundo bawat team. 1 point sa bawat tamang sagot.</p>`;
+ acts([['Simulan ang Kidlat Round',()=>{G.k=0;intro()}],['Ipakita ang panalo',finish,'yes']])}
+function intro(){halt();mode='intro';G.turn=G.k;drawTeams();head('Kidlat Round',team());$('body').innerHTML=`<div class="big q">${esc(team())}, handa na ba?</div><p>Sagutin agad. Pwedeng magsabi ng "pasa".</p>`;acts([['Simulan ang 30 segundo',flash]])}
+function flash(){mode='flash';let last='';const n=G.score.length,mine=G.fast.filter((_,i)=>i%n==G.k);let i=0,got=0;
+ $('body').innerHTML=`<div id="clock"></div><div class="big q" id="fq"></div><p id="fa"></p>`;
+ const next=ok=>{if(mode!='flash')return;if(ok!=null){last=mine[i][1];if(ok){got++;G.score[G.k]++;beep(900,.12,'triangle',.18);drawTeams()}else beep(260,.12,'square',.08);i++}if(i>=mine.length)return stop();$('fq').textContent=mine[i][0];$('fa').textContent=last?'Sagot kanina: '+last:'\u00a0'};
+ const stop=()=>{if(mode!='flash')return;clearInterval(clock);mode='flashed';keep();$('body').innerHTML=`<div class="big a">${got} tama!</div><p>${esc(team())}</p>`;const more=G.k<n-1;acts([[more?'Susunod na team':'Ipakita ang panalo',()=>{if(more){G.k++;intro()}else finish()}]])};
+ acts([['Tama!',()=>next(1),'yes'],['Pasa o mali',()=>next(0),'no']]);next();tick(30,stop)}
+function finish(){halt();mode='end';show('play');drawTeams();$('count').textContent='Tapos na';try{localStorage.removeItem('songtanong.public.game')}catch{}
+ const t=tops(),all=t.length==G.score.length;head('Ang resulta','');
+ $('body').innerHTML=`<p>${t.length>1?'Tabla!':'Ang panalo'}</p><div class="big a">${t.map(i=>esc(cfg.teams[i])).join(' at ')}</div><p>${Math.max(...G.score)} points</p>${cfg.bet.trim()&&!all?`<p>${G.score.map((_,i)=>t.includes(i)?'':esc(cfg.teams[i])).filter(Boolean).join(' at ')}: <b>${esc(cfg.bet)}</b></p>`:''}<p>Maligayang Pasko!</p>`;
+ acts([['Maglaro ulit',()=>$('menu').click()]]);win();party()}
+addEventListener('keydown',e=>{if(!$('setup').hidden||!$('editor').hidden||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)&&e.code!='Space')return;
+ if(e.code=='Space'){if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;e.preventDefault();if(e.repeat)return;if(mode=='ask')answer();else if(mode=='clip')reveal();else if(/half|intro|flashed/.test(mode))$('acts').firstChild?.click()}
+ else if(mode=='board'&&'123'.includes(e.key))$('gifts').children[e.key-1]?.click();
+ else if(e.key=='t'&&/judge$|flash$/.test(mode))$('acts').children[0].click();else if(e.key=='m'&&/judge$|flash$/.test(mode))$('acts').children[1].click()});
+
+/* YouTube */
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{width:'100%',height:'100%',videoId:CATS.song.qs[0].id,playerVars:{controls:0,disablekb:1,fs:0,rel:0,iv_load_policy:3,playsinline:1,origin:location.origin},events:{onReady:()=>{ready=true},onError:()=>{if(mode=='clip')reveal()}}})};
+drawSetup();
+if(location.protocol=='file:')$('local').hidden=false;
+else{const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)}
+}
+</script>
+</body>
+</html>
